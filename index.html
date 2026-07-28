@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Souk Atlas — Your everyday market</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--indigo:#1B2A4A;--saffron:#D4A017;--sand:#EDE4D3;--clay:#B8542F;--ink:#1A1A1A;--cream-card:#F7F2E7;--font-display:"Fraunces",serif;--font-body:"Inter",sans-serif;}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--sand);line-height:1.5;}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px;}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;color:var(--indigo);}
+a{color:inherit;text-decoration:none;}
+.btn{display:inline-block;padding:12px 26px;border-radius:3px;font-weight:600;font-size:.95rem;}
+.btn-primary{background:var(--saffron);color:var(--indigo);}
+.btn-outline{background:transparent;border:1.5px solid var(--indigo);color:var(--indigo);}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.4);color:var(--sand);padding:10px 22px;}
+.site-header{background:var(--indigo);position:sticky;top:0;z-index:10;}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 0;}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:1.35rem;font-weight:700;color:var(--sand);}
+.brand-mark{width:22px;height:22px;background:var(--saffron);clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);display:inline-block;}
+.main-nav{display:flex;gap:32px;}
+.main-nav a{color:var(--sand);font-size:.95rem;font-weight:500;opacity:.85;}
+.hero{position:relative;background:var(--indigo);color:var(--sand);padding:90px 0 100px;overflow:hidden;}
+.tile-pattern{position:absolute;inset:0;opacity:.14;background-image:linear-gradient(45deg,var(--saffron) 25%,transparent 25%),linear-gradient(-45deg,var(--saffron) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,var(--saffron) 75%),linear-gradient(-45deg,transparent 75%,var(--saffron) 75%);background-size:60px 60px;background-position:0 0,0 30px,30px -30px,-30px 0px;}
+.hero-inner{position:relative;z-index:1;max-width:640px;}
+.eyebrow{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--saffron);font-weight:600;margin-bottom:14px;}
+.hero h1{color:var(--sand);font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.08;margin-bottom:20px;}
+.hero-sub{font-size:1.1rem;color:rgba(237,228,211,.85);margin-bottom:32px;max-width:480px;}
+.hero-actions{display:flex;gap:16px;}
+.categories{padding:90px 0;}
+.categories h2{font-size:2rem;margin-bottom:40px;text-align:center;}
+.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.category-card{background:var(--cream-card);border:1px solid rgba(27,42,74,.08);border-radius:4px;padding:28px 24px;}
+.cat-icon{font-size:1.8rem;}
+.category-card h3{font-size:1.15rem;margin:14px 0 8px;}
+.category-card p{margin:0;font-size:.92rem;color:rgba(26,26,26,.7);}
+.deals{background:var(--clay);color:var(--sand);padding:80px 0;}
+.deals-inner{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.deals h2{color:var(--sand);font-size:1.9rem;margin:14px 0 18px;}
+.eyebrow-light{color:var(--saffron);}
+.deals-copy p:not(.eyebrow){color:rgba(237,228,211,.9);margin-bottom:26px;}
+.deals-board{background:var(--cream-card);border-radius:4px;padding:8px 24px;}
+.deal-row{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid rgba(27,42,74,.1);color:var(--indigo);font-size:.98rem;}
+.deal-row:last-child{border-bottom:none;}
+.deal-row strong{color:var(--clay);}
+.locations{padding:90px 0;}
+.locations h2{font-size:2rem;margin-bottom:40px;text-align:center;}
+.location-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.location-card{border:1.5px solid var(--indigo);border-radius:4px;padding:26px;}
+.location-card h3{font-size:1.1rem;margin-bottom:10px;}
+.location-card p{margin:0;font-size:.92rem;}
+.site-footer{background:var(--indigo);color:var(--sand);padding:50px 0 24px;}
+.footer-inner{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.12);}
+.footer-tagline{margin:10px 0 0;font-size:.9rem;color:rgba(237,228,211,.7);}
+.footer-links{display:flex;gap:28px;}
+.footer-links a{font-size:.9rem;opacity:.85;}
+.footer-legal{text-align:center;font-size:.8rem;color:rgba(237,228,211,.55);margin:20px auto 0;max-width:1140px;}
+@media (max-width:860px){.main-nav{display:none;}.category-grid{grid-template-columns:repeat(2,1fr);}.location-grid{grid-template-columns:1fr;}.deals-inner{grid-template-columns:1fr;gap:36px;}.footer-inner{flex-direction:column;gap:24px;}}
+@media (max-width:520px){.category-grid{grid-template-columns:1fr;}.hero{padding:60px 0 70px;}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a href="#" class="brand"><span class="brand-mark"></span>Souk Atlas</a>
+    <nav class="main-nav">
+      <a href="#categories">Aisles</a>
+      <a href="#deals">This week</a>
+      <a href="#locations">Stores</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#deals" class="btn btn-ghost">See deals</a>
+  </div>
+</header>
+<section class="hero">
+  <div class="tile-pattern"></div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Fresh from the souk, every day</p>
+    <h1>The market that<br>knows the block.</h1>
+    <p class="hero-sub">Groceries, home essentials, and produce sourced close to home — across Agadir, Casablanca, and Rabat.</p>
+    <div class="hero-actions">
+      <a href="#deals" class="btn btn-primary">This week's deals</a>
+      <a href="#locations" class="btn btn-outline">Find a store</a>
+    </div>
+  </div>
+</section>
+<section class="categories" id="categories">
+  <div class="wrap">
+    <h2>Shop by aisle</h2>
+    <div class="category-grid">
+      <article class="category-card"><span class="cat-icon">🍊</span><h3>Fresh produce</h3><p>Fruits and vegetables, restocked daily from regional growers.</p></article>
+      <article class="category-card"><span class="cat-icon">🥖</span><h3>Bakery</h3><p>Bread baked in-store from early morning, khobz to croissants.</p></article>
+      <article class="category-card"><span class="cat-icon">🧺</span><h3>Home &amp; household</h3><p>Cleaning, storage, and everyday essentials for the house.</p></article>
+      <article class="category-card"><span class="cat-icon">🧊</span><h3>Dairy &amp; frozen</h3><p>Cold chain checked twice daily, every store, every day.</p></article>
+      <article class="category-card"><span class="cat-icon">🫒</span><h3>Pantry</h3><p>Oils, grains, and spices — the staples behind every meal.</p></article>
+      <article class="category-card"><span class="cat-icon">🧴</span><h3>Personal care</h3><p>Everyday care products at prices that don't move much.</p></article>
+    </div>
+  </div>
+</section>
+<section class="deals" id="deals">
+  <div class="wrap deals-inner">
+    <div class="deals-copy">
+      <p class="eyebrow eyebrow-light">Every Thursday</p>
+      <h2>This week's prices, held for seven days.</h2>
+      <p>New markdowns land every Thursday morning and hold through Wednesday night.</p>
+      <a href="#" class="btn btn-primary">View the full list</a>
+    </div>
+    <div class="deals-board">
+      <div class="deal-row"><span>Olive oil, 1L</span><strong>32 MAD</strong></div>
+      <div class="deal-row"><span>Tomatoes, per kg</span><strong>4.50 MAD</strong></div>
+      <div class="deal-row"><span>Mint tea, box of 20</span><strong>18 MAD</strong></div>
+      <div class="deal-row"><span>Chicken, per kg</span><strong>29 MAD</strong></div>
+      <div class="deal-row"><span>Almonds, 500g</span><strong>45 MAD</strong></div>
+    </div>
+  </div>
+</section>
+<section class="locations" id="locations">
+  <div class="wrap">
+    <h2>Find your nearest Souk Atlas</h2>
+    <div class="location-grid">
+      <article class="location-card"><h3>Agadir — Founty</h3><p>Avenue Mohammed VI<br>Open daily, 8:00 – 22:00</p></article>
+      <article class="location-card"><h3>Casablanca — Maârif</h3><p>Boulevard Zerktouni<br>Open daily, 8:00 – 23:00</p></article>
+      <article class="location-card"><h3>Rabat — Agdal</h3><p>Avenue Fal Ould Oumeir<br>Open daily, 8:00 – 22:00</p></article>
+    </div>
+  </div>
+</section>
+<footer class="site-footer" id="contact">
+  <div class="wrap footer-inner">
+    <div><span class="brand"><span class="brand-mark"></span>Souk Atlas</span><p class="footer-tagline">The everyday market, close to home.</p></div>
+    <div class="footer-links"><a href="#categories">Aisles</a><a href="#deals">This week</a><a href="#locations">Stores</a></div>
+  </div>
+  <p class="footer-legal">© 2026 Souk Atlas. An independent Moroccan retail concept.</p>
+</footer>
+</body>
+</html>
